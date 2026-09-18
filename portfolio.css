@@ -1801,3 +1801,117 @@
         height: 19rem;
       }
     }
+  /* ===== STYLE D'IMPRESSION PDF (A4) ===== */
+@media print {
+  @page {
+    size: A4;
+    margin: 0; /* On gère les marges nous-mêmes */
+  }
+
+  body {
+    background-color: white !important;
+    color: #0F172A !important;
+    /* On force l'impression des couleurs de fond */
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  /* Masquer les éléments inutiles */
+  .navbar,
+  .mobile-menu,
+  .menu-btn,
+  .scroll-indicator,
+  .toast-container,
+  .footer {
+    display: none !important;
+  }
+
+  /* Réinitialiser les sections pour qu'elles ne dépassent pas */
+  section {
+    min-height: auto !important;
+    padding: 3rem 2rem !important; /* Marge interne plus confortable */
+    page-break-inside: avoid; /* Empêche de couper une section en deux */
+    border-bottom: 1px solid #e2e8f0; /* Ligne de séparation entre sections */
+  }
+
+  /* Transformer les grilles en blocs pour l'impression */
+  .hero-grid,
+  .about-grid,
+  .skills-grid,
+  .steps-grid,
+  .projects-grid,
+  .contact-grid {
+    display: block !important;
+    gap: 0 !important;
+  }
+
+  /* Ajuster le Hero */
+  .hero-title {
+    font-size: 2rem !important; /* Plus petit pour le papier */
+  }
+  .hero-stats, .hero-buttons {
+    display: none !important; /* On cache les boutons et stats pour faire plus épuré */
+  }
+  .hero-image-wrapper {
+    text-align: center;
+    margin-top: 2rem;
+  }
+  .hero-image {
+    width: 280px !important;
+    height: 380px !important;
+    margin: 0 auto;
+  }
+
+  /* Ajuster les cartes de compétences et projets */
+  .skill-card,
+  .project-card,
+  .step-card,
+  .vision-card {
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 1rem;
+    margin-bottom: 1rem;
+    page-break-inside: avoid;
+    box-shadow: none !important;
+    float: left; /* Pour faire des colonnes simples si on veut, ou display: block */
+  }
+  
+  .skill-card {
+    clear: both;
+    display: block;
+  }
+
+  .project-card {
+    display: block;
+  }
+
+  .project-img {
+    height: 200px !important;
+  }
+
+  /* S'assurer que les images ne débordent pas */
+  img {
+    max-width: 100% !important;
+  }
+
+  /* Masquer les éléments de fond (bulles, dégradés) */
+  .hero-decor-1, .hero-decor-2, .hero-dot-1, .hero-dot-2,
+  .skills-bg-pattern, .procedure-decor,
+  .contact-decor-1, .contact-decor-2, .contact-ring-1, .contact-ring-2 {
+    display: none !important;
+  }
+
+  /* Ajuster le formulaire de contact : juste l'info, pas le formulaire */
+  .contact-form {
+    display: none !important;
+  }
+  .contact-info {
+    display: block !important;
+  }
+  .social-links {
+    display: flex !important;
+  }
+}
